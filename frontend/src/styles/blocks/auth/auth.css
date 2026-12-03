@@ -1,3 +1,14 @@
+
+/* =========================================================
+   FERRECONTROL 2.0 — AUTENTICACIÓN
+   1. Componentes compartidos
+   2. Campos con iconos
+   3. Página de registro
+   4. Panel fotográfico
+   5. Adaptación responsive
+   ========================================================= */
+
+/* 1. COMPONENTES COMPARTIDOS: LOGIN Y REGISTRO */
 .auth {
   display: flex;
   justify-content: center;
@@ -67,8 +78,7 @@
   font-size: var(--font-size-md);
   line-height: 1.5;
   outline: none;
-  transition:
-    border-color var(--transition-base),
+  transition: border-color var(--transition-base),
     box-shadow var(--transition-base);
 }
 
@@ -79,9 +89,8 @@
 
 .auth__error {
   margin: 0;
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--color-danger);
-  border-radius: var(--radius-sm);
+  padding: 0;
+  border: none;
   color: var(--color-danger);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
@@ -100,8 +109,7 @@
   font-weight: var(--font-weight-semibold);
   line-height: 1.5;
   cursor: pointer;
-  transition:
-    background-color var(--transition-base),
+  transition: background-color var(--transition-base),
     transform var(--transition-base),
     opacity var(--transition-base);
 }
@@ -150,4 +158,355 @@
   outline: 3px solid var(--color-primary);
   outline-offset: 3px;
   border-radius: var(--radius-sm);
+}
+
+.auth__link--button {
+  appearance: none;
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--color-heading);
+  font: inherit;
+  font-weight: var(--font-weight-semibold);
+  text-decoration: underline;
+  text-decoration-color: var(--color-primary);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.auth__link--button:hover {
+  background: transparent;
+  color: var(--color-primary-dark);
+}
+
+.auth__link--button:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+.auth__password-help {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+}
+
+.auth__password-help-title {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.auth__password-rule {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.auth__password-rule--valid {
+  color: var(--color-success);
+}
+
+.auth__password-help-description,
+.auth__password-counter {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+/* 2. CAMPOS CON ICONOS */
+.auth__input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.auth__input-icon {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  z-index: 1;
+  width: 18px;
+  height: 18px;
+  color: var(--color-muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.auth__input--with-icon {
+  padding-left: 44px;
+}
+
+.auth__input-wrapper:focus-within .auth__input-icon {
+  color: var(--color-primary);
+}
+
+.auth__input--with-action {
+  padding-right: 48px;
+}
+
+.auth__password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.auth__password-toggle:hover {
+  color: var(--color-primary);
+  background-color: var(--color-background);
+}
+
+.auth__password-toggle:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* 3. PÁGINA INDEPENDIENTE DE REGISTRO */
+.auth--register {
+  min-height: 100%;
+  padding: var(--space-8) var(--space-4);
+}
+
+.auth--register .auth__register-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: var(--space-1);
+  width: 100%;
+  max-width: 1100px;
+  margin-inline: auto;
+}
+
+.auth--register .auth__card--register {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+.auth__header--register {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1.75rem;
+  text-align: center;
+}
+
+.auth__header--register .auth__title,
+.auth__header--register .auth__description {
+  text-align: center;
+}
+
+.auth__register-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 0.35rem;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #fff;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 10%);
+  transition: background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* 4. PANEL FOTOGRÁFICO DEL REGISTRO */
+.auth__register-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: var(--space-8);
+  min-width: 0;
+  padding: var(--space-8);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: #102b43;
+  background-image:
+    linear-gradient(
+      145deg,
+      rgba(11, 25, 45, 0.35) 0%,
+      rgba(11, 25, 45, 0.48) 45%,
+      rgba(11, 25, 45, 0.8) 100%
+    ),
+    url("images/auth/ferrecontrol-auth.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  color: #fff;
+  text-align: left;
+}
+
+.auth__register-brand-header,
+.auth__register-brand-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  text-align: left;
+}
+
+.auth__register-brand-content {
+  transform: translateY(16px);
+}
+
+.auth__register-brand .auth__register-brand-name,
+.auth__register-brand .auth__register-brand-title {
+  color: #fff;
+}
+
+.auth__register-brand .auth__register-brand-subtitle,
+.auth__register-brand .auth__register-brand-description {
+  color: #e2e8f0;
+}
+
+.auth__register-brand-name {
+  margin: 0;
+  font-size: var(--font-size-3xl);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.auth__register-brand-name-primary {
+  color: #ffffff;
+}
+
+.auth__register-brand-name-accent {
+  color: #ffbf24;
+}
+
+.auth__register-brand-subtitle,
+.auth__register-brand-description {
+  line-height: 1.6;
+}
+
+.auth__register-brand-title {
+  margin-inline: 0;
+  max-width: 32rem;
+  font-size: var(--font-size-3xl);
+  line-height: 1.2;
+}
+
+.auth__register-brand-description {
+  margin-inline: 0;
+  max-width: 32rem;
+}
+
+.auth__register-benefits {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1.5rem;
+  width: 100%;
+  margin-top: 0;
+  margin-bottom: 2rem;
+  transform: translateY(-20px);
+}
+
+.auth__register-benefit {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 1rem;
+  color: #fff;
+  text-align: left;
+}
+
+.auth__register-benefit > svg {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  color: #ffbf24;
+}
+
+.auth__register-benefit-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.auth__register-benefit-content h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.auth__register-benefit-content p {
+  margin: 0;
+  color: rgb(255 255 255 / 88%);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+/* Mensaje de validación de contraseña */
+
+.auth__password-error {
+  margin: 0;
+  color: var(--color-danger);
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+}
+
+/* Validación de campos del formulario */
+
+.auth__field-error {
+  margin: 0;
+  color: var(--color-danger);
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+}
+
+.auth__input[aria-invalid="true"] {
+  border-color: var(--color-danger);
+}
+
+.auth__input[aria-invalid="true"]:focus {
+  border-color: var(--color-danger);
+  box-shadow: 0 0 0 3px rgb(220 38 38 / 12%);
+}
+
+/* 5. RESPONSIVE */
+@media (max-width: 800px) {
+  .auth--register .auth__register-layout {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 580px;
+  }
+
+  .auth--register .auth__register-brand {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .auth--register {
+    padding: var(--space-5) var(--space-3);
+  }
+
+  .auth--register .auth__card--register {
+    padding: var(--space-5);
+  }
 }

@@ -119,7 +119,7 @@
   padding: var(--space-2) var(--space-5);
   border-radius: var(--radius-sm);
   background-color: var(--color-primary);
-  color: var(--color-heading);
+  color: #111827;
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
   line-height: 1.5;
@@ -152,7 +152,9 @@
 }
 
 .product-card--featured .product-card__title {
+  min-height: 2.7em;
   font-size: var(--font-size-lg);
+  line-height: 1.35;
 }
 
 .product-card--featured .product-card__price {

@@ -1,0 +1,35 @@
+@media screen and (max-width: 390px) {
+  .home {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    gap: 0;
+    padding: 0;
+  }
+
+  .home__content {
+    width: 100%;
+    max-width: none;
+    padding: var(--space-5);
+  }
+
+  .home__highlights {
+    margin-top: var(--space-4);
+  }
+
+  .home__visual {
+    display: none;
+  }
+}
+
+/* Ocultar las herramientas en móviles estrechos */
+@media screen and (min-width: 391px) and (max-width: 430px) {
+  .home__visual {
+    display: none;
+  }
+
+  .home {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}

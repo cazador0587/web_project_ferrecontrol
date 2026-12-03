@@ -251,14 +251,6 @@ const updateOrderStatus = async (req, res) => {
       });
     }
 
-    /*if (order.status === "delivered" && status === "cancelled") {
-      await session.abortTransaction();
-
-      return res.status(400).json({
-        message: "No se puede cancelar un pedido entregado",
-      });
-    }*/
-
     const allowedTransitions = {
       pending: ["confirmed", "cancelled"],
       confirmed: ["preparing", "cancelled"],
@@ -307,17 +299,6 @@ const updateOrderStatus = async (req, res) => {
       message: "Estado del pedido actualizado correctamente",
       order: updatedOrder,
     });
-    /*} catch (error) {
-    await session.abortTransaction();
-
-    console.error("Error al actualizar estado del pedido:", error);
-
-    return res.status(500).json({
-      message: "Error interno del servidor",
-    });
-  } finally {
-    session.endSession();
-  }*/
   } catch (error) {
     if (session.inTransaction()) {
       await session.abortTransaction();

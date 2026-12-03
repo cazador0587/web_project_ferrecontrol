@@ -41,7 +41,12 @@ const request = async (endpoint, options = {}) => {
   }
 
   if (!response.ok) {
-    if (response.status === 401 && token) {
+    const isAuthEndpoint =
+      endpoint === "/auth/login" || endpoint === "/auth/register";
+
+    const isCurrentSession = token && getToken() === token;
+
+    if (response.status === 401 && !isAuthEndpoint && isCurrentSession) {
       window.dispatchEvent(new Event("ferrecontrol:session-expired"));
     }
 

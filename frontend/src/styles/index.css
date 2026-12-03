@@ -1,9 +1,12 @@
 @import url("../vendor/normalize.css");
 @import url("../vendor/fonts.css");
-@import url("./variables.css");
+@import url("./global/variables.css");
+@import url("./global/themes.css");
+@import url("./components/toast.css");
 @import url("./blocks/page.css");
 /* Auth */
 @import url("./blocks/auth/auth.css");
+@import url("./blocks/auth/login_modal.css");
 /* Auth Responsive */
 @import url("./blocks/auth/auth_queries-600.css");
 /* Perfil */
@@ -22,18 +25,36 @@
 @import url("./blocks/orders/orders_queries-480.css");
 /* Public Layout */
 @import url("./blocks/layout/public-layout/public-layout.css");
+@import url("./blocks/layout/public-layout/public-layout__menu.css");
+@import url("./blocks/layout/public-layout/public-layout__link.css");
+@import url("./blocks/layout/public-layout/public-layout__brand.css");
+@import url("./blocks/layout/public-layout/public-layout__theme.css");
+@import url("./blocks/layout/public-layout/public-layout__search.css");
+@import url("./blocks/layout/public-layout/public-layout__category.css");
+@import url("./blocks/layout/public-layout/public-layout__logout.css");
+@import url("./blocks/layout/public-layout/public-layout__login.css");
+@import url("./blocks/layout/public-layout/public-layout__register.css");
 /* Public Layout Responsive */
-@import url("./blocks/layout/public-layout/public_layout_queries-768.css");
-@import url("./blocks/layout/public-layout/public_layout_queries-600.css");
+@import url("./blocks/layout/public-layout/media-queries/public_layout_queries-768.css");
+@import url("./blocks/layout/public-layout/media-queries/public_layout_queries-600.css");
+@import url("./blocks/layout/public-layout/media-queries/public_layout_queries-480.css");
+@import url("./blocks/layout/public-layout/media-queries/public_layout_queries-390.css");
 /* Home */
 @import url("./blocks/home/home.css");
 @import url("./blocks/home/home_hero.css");
 @import url("./blocks/home/home_categories.css");
 @import url("./blocks/home/home_featured.css");
+@import url("./blocks/home/home_highlight.css");
+@import url("./blocks/home/home_link.css");
 /* Home responsive */
-@import url("./blocks/home/home_queries-900.css");
-@import url("./blocks/home/home_queries-768.css");
-@import url("./blocks/home/home_queries-600.css");
+@import url("./blocks/home/media-queries/home_queries-769.css");
+@import url("./blocks/home/media-queries/home_queries-1199.css");
+@import url("./blocks/home/media-queries/home_queries-900.css");
+@import url("./blocks/home/media-queries/home_queries-768.css");
+@import url("./blocks/home/media-queries/home_queries-600.css");
+@import url("./blocks/home/media-queries/home_queries-479.css");
+@import url("./blocks/home/media-queries/home_queries-419.css");
+@import url("./blocks/home/media-queries/home_queries-360.css");
 /* Productos */
 @import url("./blocks/product/products.css");
 @import url("./blocks/product/product-grid.css");
@@ -43,10 +64,10 @@
 @import url("./blocks/product/product_queries-768.css");
 @import url("./blocks/product/product_queries-600.css");
 /* Detalle de producto */
-@import url("./blocks/product/product-detail.css");
+@import url("./blocks/product/product-detail/product-detail.css");
 /* Detalle de producto Responsive */
-@import url("./blocks/product/product-detail_queries-768.css");
-@import url("./blocks/product/product-detail_queries-600.css");
+@import url("./blocks/product/product-detail/product-detail_queries-768.css");
+@import url("./blocks/product/product-detail/product-detail_queries-600.css");
 /* Carrito */
 @import url("./blocks/cart/cart.css");
 @import url("./blocks/cart/cart_checkout.css");

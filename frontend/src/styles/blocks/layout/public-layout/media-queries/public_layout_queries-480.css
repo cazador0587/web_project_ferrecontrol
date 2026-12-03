@@ -1,0 +1,10 @@
+@media (max-width: 480px) {
+  .public-layout--register .public-layout__header-content {
+    gap: var(--space-2);
+  }
+
+  .public-layout__register-login {
+    padding: var(--space-2);
+    font-size: var(--font-size-sm);
+  }
+}

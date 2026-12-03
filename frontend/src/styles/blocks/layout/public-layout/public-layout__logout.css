@@ -1,0 +1,23 @@
+.public-layout__logout {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-header-border);
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+  color: var(--color-header-text);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.public-layout__logout:hover {
+  background-color: var(--color-header-hover);
+  border-color: var(--color-primary);
+}
+
+.public-layout__logout:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}

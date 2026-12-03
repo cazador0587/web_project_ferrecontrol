@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Login from "../pages/Login";
+//import Login from "../pages/Login";
 import ProtectedRoute from "./ProtectedRoute";
 import AdminRoute from "./AdminRoute";
 import PublicLayout from "../layouts/PublicLayout";
@@ -29,10 +29,11 @@ const AppRouter = () => {
           <Route index element={<Home />} />
           <Route path="/catalogo" element={<Products />} />
           <Route path="/productos/:id" element={<ProductDetail />} />
+          <Route path="/registro" element={<Register />} />
           <Route path="*" element={<h1>Página no encontrada</h1>} />
         </Route>
 
-        <Route path="/login" element={<Login />} />
+        {/*<Route path="/login" element={<Login />} />*/}
 
         <Route element={<ProtectedRoute />}>
           <Route element={<ClientLayout />}>
@@ -43,7 +44,7 @@ const AppRouter = () => {
           </Route>
         </Route>
 
-        <Route path="/registro" element={<Register />} />
+        {/*<Route path="/registro" element={<Register />} />*/}
 
         <Route element={<AdminRoute />}>
           <Route element={<AdminLayout />}>

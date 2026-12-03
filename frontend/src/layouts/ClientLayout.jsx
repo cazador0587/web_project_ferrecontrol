@@ -8,8 +8,8 @@ const ClientLayout = () => {
   const navigate = useNavigate();
 
   const handleLogout = () => {
+    navigate("/", { replace: true });
     logout();
-    navigate("/login");
   };
 
   return (

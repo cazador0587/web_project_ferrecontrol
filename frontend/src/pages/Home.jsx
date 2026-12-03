@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import ProductCard from "../components/ProductCard";
 import { products } from "../services/products";
+import Toast from "../components/common/Toast";
 
 const HOME_CATEGORIES = [
   {
@@ -69,31 +70,126 @@ const Home = () => {
     loadFeaturedProducts();
   }, []);
 
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const [registrationToast, setRegistrationToast] = useState(() =>
+    Boolean(location.state?.registrationSuccess),
+  );
+
+  useEffect(() => {
+    if (!location.state?.registrationSuccess) return;
+
+    navigate(
+      {
+        pathname: location.pathname,
+        search: location.search,
+        hash: location.hash,
+      },
+      {
+        replace: true,
+        state: null,
+      },
+    );
+  }, [
+    location.pathname,
+    location.search,
+    location.hash,
+    location.state,
+    navigate,
+  ]);
+
+  const closeRegistrationToast = () => {
+    setRegistrationToast(false);
+  };
+
   return (
     <div className="home-page">
-      <section className="home">
+      {registrationToast && (
+        <Toast
+          message="¡Cuenta creada correctamente! Ya puedes iniciar sesión."
+          onClose={closeRegistrationToast}
+          duration={5000}
+        />
+      )}
+      <section className="home" aria-labelledby="home-hero-title">
         <div className="home__content">
-          <p className="home__eyebrow">Tu ferretería en línea</p>
-
-          <h1 className="home__title">Todo para construir, reparar y crear</h1>
-
+          <p className="home__eyebrow">Herramientas, materiales y más</p>
+          <h1 className="home__title" id="home-hero-title">
+            Todo para tus <span className="home__title-accent">proyectos</span>
+          </h1>
           <p className="home__description">
-            Encuentra herramientas, materiales y accesorios para llevar tus
-            proyectos de principio a fin.
+            Construye, repara y mejora con herramientas, materiales y accesorios
+            para cada proyecto.
           </p>
-
-          <Link className="home__link" to="/catalogo">
-            Explorar catálogo
-          </Link>
+          <div className="home__actions">
+            <Link className="home__link" to="/catalogo">
+              Explorar catálogo
+              <span aria-hidden="true">→</span>
+            </Link>
+            <a className="home__secondary-link" href="#home-categories-title">
+              Ver categorías
+            </a>
+          </div>
         </div>
-
-        <div className="home__visual" aria-hidden="true">
-          <img
-            className="home__hero-image"
-            src="/images/home/hero-ferrecontrol.png"
-            alt=""
-          />
-
+        <div className="home__showcase">
+          <div
+            className="home__highlights"
+            aria-label="Explora nuestras categorías"
+          >
+            <Link
+              className="home__highlight"
+              to="/catalogo?categoria=Herramientas"
+            >
+              <span className="home__highlight-icon" aria-hidden="true">
+                ⚒
+              </span>
+              <span className="home__highlight-content">
+                <strong className="home__highlight-title">Herramientas</strong>
+                <span className="home__highlight-description">
+                  Para cada proyecto
+                </span>
+              </span>
+            </Link>
+            <Link
+              className="home__highlight"
+              to="/catalogo?categoria=Materiales%20de%20construcci%C3%B3n"
+            >
+              <span className="home__highlight-icon" aria-hidden="true">
+                ▦
+              </span>
+              <span className="home__highlight-content">
+                <strong className="home__highlight-title">Materiales</strong>
+                <span className="home__highlight-description">
+                  Construye tus ideas
+                </span>
+              </span>
+            </Link>
+            <Link
+              className="home__highlight"
+              to="/catalogo?categoria=Seguridad"
+            >
+              <span className="home__highlight-icon" aria-hidden="true">
+                ◈
+              </span>
+              <span className="home__highlight-content">
+                <strong className="home__highlight-title">Seguridad</strong>
+                <span className="home__highlight-description">
+                  Equipa tu trabajo
+                </span>
+              </span>
+            </Link>
+          </div>
+          <div className="home__visual">
+            <div className="home__visual-decoration" aria-hidden="true"></div>
+            <div className="home__image-frame">
+              <img
+                className="home__hero-image"
+                src="/images/home/hero-tools-transparent.webp"
+                alt="Herramientas y materiales de ferretería"
+              />
+            </div>
+          </div>
         </div>
       </section>
 
