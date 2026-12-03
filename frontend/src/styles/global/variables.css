@@ -4,14 +4,21 @@
   --color-primary-focus: rgba(245, 158, 11, 0.2);
   --color-secondary: #1f2937;
 
-  --color-background: #f8fafc;
+  /* Header */
+  --color-header-background: #ffffff;
+  --color-header-text: #1e293b;
+  --color-header-border: #e2e8f0;
+  --color-header-hover: #f1f5f9;
+  --color-header-accent: #b45309;
+
+  --color-background: #f5f7fa;
   --color-surface: #ffffff;
 
-  --color-text: #374151;
-  --color-heading: #111827;
-  --color-muted: #6b7280;
+  --color-text: #334155;
+  --color-heading: #1e293b;
+  --color-muted: #64748b;
 
-  --color-border: #e5e7eb;
+  --color-border: #cbd5e1;
   --color-danger: #dc2626;
   --color-success: #16a34a;
   --color-warning: #f59e0b;
@@ -21,6 +28,7 @@
 
   --radius-sm: 6px;
   --radius-md: 10px;
+  --radius-lg: 16px;
 
   --font-family: "Inter", Arial, sans-serif;
   --content-max-width: 1200px;

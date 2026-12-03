@@ -1,0 +1,156 @@
+@media screen and (max-width: 768px) {
+  .home {
+    gap: var(--space-8);
+    padding: 0;
+  }
+
+  .home__eyebrow {
+    margin: var(--space-5) 0 0;
+  }
+
+  .home__description {
+    margin-bottom: var(--space-5);
+    font-size: var(--font-size-md);
+  }
+
+  .home__visual {
+    transform: translate(28px, 15px);
+  }
+}
+
+@media screen and (min-width: 601px) and (max-width: 768px) {
+  .home {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-3);
+    min-height: 0;
+    padding: 0 var(--space-5) var(--space-5);
+  }
+
+  .home__content {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+  }
+
+  .home__actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .home__description {
+    max-width: 440px;
+    margin-bottom: var(--space-3);
+  }
+
+  .home__showcase {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: center;
+    gap: var(--space-4);
+    width: 100%;
+    min-width: 0;
+  }
+
+  .home__visual {
+    position: relative;
+    width: 100%;
+    min-height: 0;
+    margin-top: 0;
+    transform: none;
+  }
+
+  .home__image-frame {
+    width: 100%;
+    max-width: 340px;
+    margin: 0;
+  }
+
+  .home__hero-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .home__highlights {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-2);
+    width: 100%;
+    margin-top: 0;
+  }
+
+  .home__highlight {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--space-3);
+    width: 100%;
+    min-width: 0;
+    padding: var(--space-3);
+    border: 1px solid rgba(203, 213, 225, 0.9);
+    border-radius: var(--radius-lg);
+    background-color: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+    text-align: left;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .home__highlight:hover,
+  .home__highlight:focus-visible {
+    background-color: #fff1df;
+    border-color: #e8b77c;
+    box-shadow: 0 5px 14px rgba(15, 23, 42, 0.12);
+  }
+
+  .home__highlight-title,
+  .home__highlight-description {
+    color: #172b45;
+  }
+
+  .home__highlight-description {
+    display: block;
+  }
+
+  :root[data-theme="dark"] .home__highlight {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: #475569;
+  }
+
+  :root[data-theme="dark"] .home__highlight:hover,
+  :root[data-theme="dark"] .home__highlight:focus-visible {
+    background-color: #45311e;
+    border-color: #d97706;
+  }
+
+  :root[data-theme="dark"] .home__highlight-title,
+  :root[data-theme="dark"] .home__highlight-description {
+    color: #f8fafc;
+  }
+
+  /* Categorías: distribución para tabletas */
+
+.home-categories__header {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.home-categories__grid {
+  gap: var(--space-3);
+}
+
+.home-categories__item {
+  min-width: 0;
+}
+}

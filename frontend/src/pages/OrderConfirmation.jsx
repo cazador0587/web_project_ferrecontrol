@@ -1,6 +1,12 @@
-import { Link } from "react-router-dom";
+import { Link, Navigate, useLocation } from "react-router-dom";
 
 const OrderConfirmation = () => {
+  const location = useLocation();
+
+  if (location.state?.orderCreated !== true) {
+    return <Navigate to="/mis-pedidos" replace />;
+  }
+
   return (
     <section className="order-confirmation">
       <div className="order-confirmation__card">

@@ -1,0 +1,24 @@
+@media screen and (max-width: 390px) {
+  .public-layout__brand-link {
+    gap: var(--space-2);
+  }
+
+  .public-layout__brand-logo {
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .public-layout__title {
+    font-size: var(--font-size-lg);
+  }
+
+  .public-layout__subtitle {
+    font-size: 0.5rem;
+  }
+
+  .public-layout__brand-logo-mark {
+    width: 32px;
+    height: 32px;
+  }
+}

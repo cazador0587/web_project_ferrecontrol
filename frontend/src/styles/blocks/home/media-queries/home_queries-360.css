@@ -1,0 +1,30 @@
+@media screen and (max-width: 360px) {
+  .home__highlights {
+    grid-template-columns: 1fr;
+    gap: var(--space-1);
+    margin-top: var(--space-4);
+  }
+
+  .home__highlight {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--space-2);
+    /*padding: var(--space-1) var(--space-1);*/
+    margin: var(--space-1);
+    text-align: left;
+  }
+
+  .home__highlight-icon {
+    flex: 0 0 24px;
+    font-size: 20px;
+  }
+
+  .home__highlight-content {
+    align-items: flex-start;
+  }
+
+  .home__highlight-title {
+    font-size: var(--font-size-sm);
+  }
+}

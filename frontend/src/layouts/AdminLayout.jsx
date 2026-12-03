@@ -1,15 +1,16 @@
 import { useContext } from "react";
-import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { NavLink, Outlet } from "react-router-dom";
 import { AuthContext } from "../contexts/AuthContext";
 import Footer from "../components/Footer";
+import { removeToken } from "../utils/token";
 
 const AdminLayout = () => {
-  const { user, logout } = useContext(AuthContext);
-  const navigate = useNavigate();
+  const { user } = useContext(AuthContext);
+  //const navigate = useNavigate();
 
   const handleLogout = () => {
-    logout();
-    navigate("/login");
+    removeToken();
+    window.location.replace("/");
   };
 
   return (

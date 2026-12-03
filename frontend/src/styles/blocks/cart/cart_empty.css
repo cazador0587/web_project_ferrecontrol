@@ -26,7 +26,7 @@
   padding: var(--space-2) var(--space-5);
   border-radius: var(--radius-sm);
   background-color: var(--color-primary);
-  color: var(--color-heading);
+  color: #111827;
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
   line-height: 1.5;

@@ -29,18 +29,42 @@ const register = async (req, res) => {
     // Normalizar y validar el correo electrónico
     const normalizedEmail = email.trim().toLowerCase();
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    //* Validar la longitud máxima
+    if (normalizedEmail.length > 254) {
+      return res.status(400).json({
+        message: "El correo electrónico es demasiado largo",
+      });
+    }
+
+    //* Validar la estructura básica del correo electrónico
+    const emailRegex =
+      /^[^\s@.]+(?:\.[^\s@.]+)*@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$/;
 
     if (!emailRegex.test(normalizedEmail)) {
       return res.status(400).json({
-        message: "El formato del correo electrónico no es válido",
+        message: "Ingresa un correo electrónico válido",
       });
     }
 
     // Validar la longitud mínima de la contraseña original
-    if (password.length < 8) {
+    /*if (password.length < 8) {
       return res.status(400).json({
         message: "La contraseña debe tener al menos 8 caracteres",
+      });
+    }*/
+
+    // Validar la longitud de la contraseña original
+    if (password.length < 12) {
+      return res.status(400).json({
+        message: "La contraseña debe tener al menos 12 caracteres",
+      });
+    }
+
+    // bcrypt admite un máximo de 72 bytes de contraseña
+    if (bcrypt.truncates(password)) {
+      return res.status(400).json({
+        message:
+          "La contraseña es demasiado larga. Utiliza un máximo de 72 bytes en UTF-8",
       });
     }
 

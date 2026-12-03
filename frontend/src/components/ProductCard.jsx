@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { Heart, ShoppingCart } from "lucide-react";
 
 const formatPrice = (price) =>
   Number(price).toLocaleString("es-MX", {
@@ -7,11 +8,39 @@ const formatPrice = (price) =>
     currency: "MXN",
   });
 
-const ProductCard = ({ product, variant = "default" }) => {
+/**
+ * Tarjeta de producto.
+ *
+ * Variante "featured" (home): muestra la etiqueta de categoría, un
+ * corazón de favoritos (solo local, sin backend) y el botón
+ * "Agregar al carrito" que usa el carrito del servidor; el enlace
+ * al detalle se mantiene como "Ver producto".
+ *
+ * Variante por defecto (catálogo): sin cambios de comportamiento,
+ * solo el enlace "Ver producto" como antes.
+ */
+const ProductCard = ({
+  product,
+  variant = "default",
+  onAddToCart,
+  isAdding = false,
+  isAdded = false,
+}) => {
   const [imageError, setImageError] = useState(false);
+  const [isFavorite, setIsFavorite] = useState(false);
   const isFeatured = variant === "featured";
 
   const hasImage = Boolean(product.image) && !imageError;
+  const isOutOfStock = product.stock === 0;
+  const categoryName =
+    product.category?.name ??
+    (typeof product.category === "string" ? product.category : "");
+
+  const handleAddToCart = () => {
+    if (typeof onAddToCart === "function") {
+      onAddToCart(product);
+    }
+  };
 
   return (
     <article
@@ -31,10 +60,37 @@ const ProductCard = ({ product, variant = "default" }) => {
             Sin imagen
           </div>
         )}
+
+        {isFeatured && (
+          <button
+            className={`product-card__favorite${
+              isFavorite ? " product-card__favorite--active" : ""
+            }`}
+            type="button"
+            aria-pressed={isFavorite}
+            aria-label={
+              isFavorite
+                ? `Quitar ${product.name} de favoritos`
+                : `Guardar ${product.name} en favoritos`
+            }
+            title={isFavorite ? "Quitar de favoritos" : "Guardar en favoritos"}
+            onClick={() => setIsFavorite((current) => !current)}
+          >
+            <Heart
+              size={18}
+              aria-hidden="true"
+              fill={isFavorite ? "currentColor" : "none"}
+            />
+          </button>
+        )}
       </div>
 
       <div className="product-card__content">
         <div className="product-card__info">
+          {isFeatured && categoryName && (
+            <p className="product-card__category">{categoryName}</p>
+          )}
+
           <h2 className="product-card__title">{product.name}</h2>
 
           {!isFeatured && (
@@ -63,9 +119,34 @@ const ProductCard = ({ product, variant = "default" }) => {
         </div>
       </div>
 
-      <Link className="product-card__link" to={`/productos/${product._id}`}>
-        Ver producto
-      </Link>
+      {isFeatured && typeof onAddToCart === "function" ? (
+        <div className="product-card__actions">
+          <button
+            className="product-card__add-button"
+            type="button"
+            onClick={handleAddToCart}
+            disabled={isAdding || isOutOfStock}
+          >
+            <ShoppingCart size={18} aria-hidden="true" />
+            {isAdding
+              ? "Agregando..."
+              : isAdded
+                ? "Agregado ✓"
+                : "Agregar al carrito"}
+          </button>
+
+          <Link
+            className="product-card__detail-link"
+            to={`/productos/${product._id}`}
+          >
+            Ver producto →
+          </Link>
+        </div>
+      ) : (
+        <Link className="product-card__link" to={`/productos/${product._id}`}>
+          Ver producto
+        </Link>
+      )}
     </article>
   );
 };

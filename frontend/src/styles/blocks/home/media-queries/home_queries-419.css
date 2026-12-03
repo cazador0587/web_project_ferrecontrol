@@ -1,0 +1,9 @@
+@media screen and (max-width: 419px) {
+  .home__showcase {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home__visual {
+    display: none;
+  }
+}
