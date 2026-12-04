@@ -1,0 +1,46 @@
+.public-layout__menu-button {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.public-layout__menu-line {
+  display: block;
+  width: 22px;
+  height: 2px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-header-text);
+  transition:
+    transform var(--transition-fast),
+    opacity var(--transition-fast);
+}
+
+.public-layout__menu-button:hover .public-layout__menu-line {
+  background-color: var(--color-primary);
+}
+
+.public-layout__menu-button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.public-layout__menu-button--open .public-layout__menu-line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.public-layout__menu-button--open .public-layout__menu-line:nth-child(2) {
+  opacity: 0;
+}
+
+.public-layout__menu-button--open .public-layout__menu-line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}

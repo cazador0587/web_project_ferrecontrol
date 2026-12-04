@@ -1,0 +1,57 @@
+/* Identidad visual del Header */
+.public-layout__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-width: 0;
+  gap: 2px;
+}
+
+.public-layout__brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: inherit;
+  text-decoration: none;
+}
+
+.public-layout__brand-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+}
+
+.public-layout__brand-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  gap: 2px;
+}
+
+/* Header simplificado de registro */
+.public-layout__brand-link:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- Logo: engrane con llave (corrección v8, 2026-11-16) ----------
+   El logo de Gemini adaptado a SVG en BrandMark.jsx (antes la
+   tuerca de la v7). Ámbar sólido en ambos temas. A ≤390 px la
+   marca mide 32 px (public_layout_queries-390.css). */
+.public-layout__brand-logo-mark {
+  width: 40px;
+  height: 40px;
+  display: block;
+}
+
+.brand-mark__gear {
+  fill: #f59e0b;
+}

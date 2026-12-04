@@ -170,7 +170,10 @@ const Cart = () => {
 
       await orders.create();
 
-      navigate("/pedido-confirmado");
+      navigate("/pedido-confirmado", {
+        replace: true,
+        state: { orderCreated: true },
+      });
     } catch (err) {
       setActionError(err.message);
     } finally {

@@ -1,6 +1,26 @@
+/* ============================================================
+   FERRECONTROL — FOOTER (fusión v4, 2026-11-15)
+   Un solo archivo: fusiona el footer.css original con el
+   rediseño completo de la v3. Antes había dos archivos
+   (footer.css original + blocks/footer/footer-redesign.css);
+   Fernando pidió uno solo para no tener redundancia, y tiene
+   el original guardado como respaldo.
+
+   Se eliminaron del original las reglas que el rediseño ya
+   cubría (.footer con fondo var(--color-secondary) y su media
+   query a 768 px) y .footer__text, que ningún componente usa
+   (el nuevo Footer.jsx usa .footer__bottom-text). El resultado
+   visual es el mismo que en la v3.
+
+   Fondo azul marino fijo #0f2440 en AMBOS temas, con texto
+   claro fijo: corrige el bug del pie gris claro en oscuro
+   (var(--color-secondary) es #cbd5e1 en oscuro).
+   ============================================================ */
+
 .footer {
-  padding: var(--space-6) var(--page-padding);
-  background-color: var(--color-secondary);
+  padding: var(--space-12) var(--page-padding) 0;
+  background-color: #0f2440;
+  color: #e2e8f0;
 }
 
 .footer__content {
@@ -9,17 +29,196 @@
   margin: 0 auto;
 }
 
-.footer__text {
-  margin: 0;
-  color: var(--color-surface);
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  gap: var(--space-8);
+  padding-bottom: var(--space-8);
+}
+
+.footer__column {
+  min-width: 0;
+}
+
+.footer__title {
+  margin: 0 0 var(--space-4);
+  color: #ffffff;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.3;
+}
+
+/* ---------- Columna de marca ---------- */
+.footer__brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  text-decoration: none;
+}
+
+.footer__brand-link:focus-visible {
+  outline: 3px solid #fbbf24;
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+.footer__brand-mark {
+  width: 34px;
+  height: 34px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.footer__brand-name {
+  color: #ffffff;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.1;
+}
+
+.footer__description {
+  margin: var(--space-3) 0 var(--space-4);
+  color: #cbd5e1;
   font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-regular);
+  line-height: 1.6;
+}
+
+.footer__social {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.footer__social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(226, 232, 240, 0.35);
+  border-radius: 999px;
+  color: #e2e8f0;
+  text-decoration: none;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.footer__social-link:hover {
+  background-color: #f59e0b;
+  border-color: #f59e0b;
+  color: #111827;
+}
+
+.footer__social-link:focus-visible {
+  outline: 3px solid #fbbf24;
+  outline-offset: 2px;
+}
+
+/* ---------- Listas de enlaces ---------- */
+.footer__links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.footer__link {
+  color: #cbd5e1;
+  font-size: var(--font-size-sm);
   line-height: 1.5;
-  text-align: center;
+  text-decoration: none;
+}
+
+.footer__link:hover {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer__link:focus-visible {
+  outline: 3px solid #fbbf24;
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- Métodos de pago (solo visual) ---------- */
+.footer__payments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.footer__payment-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-sm);
+  background-color: #ffffff;
+  color: #0f2440;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.footer__payments-note {
+  margin: var(--space-3) 0 0;
+  color: #94a3b8;
+  font-size: var(--font-size-xs);
+  line-height: 1.5;
+}
+
+/* ---------- Barra inferior ---------- */
+.footer__bottom {
+  border-top: 1px solid rgba(226, 232, 240, 0.2);
+}
+
+.footer__bottom-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: var(--space-4) 0 var(--space-5);
+}
+
+.footer__bottom-text {
+  margin: 0;
+  color: #94a3b8;
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+}
+
+/* ---------- Responsivo ---------- */
+@media screen and (max-width: 1024px) {
+  .footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media screen and (max-width: 768px) {
   .footer {
-    padding: var(--space-6) var(--page-padding-mobile);
+    padding: var(--space-8) var(--page-padding-mobile) 0;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .footer__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  .footer__bottom-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
   }
 }

@@ -7,11 +7,11 @@ import { categories } from "../services/categories";
 const Products = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const categoryParam = searchParams.get("categoria");
+  const searchTerm = searchParams.get("buscar") ?? "";
   
   const [productList, setProductList] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
-  const [searchTerm, setSearchTerm] = useState("");
   const [categoryList, setCategoryList] = useState([]);
 
   const selectedCategory =
@@ -42,20 +42,44 @@ const Products = () => {
     loadCatalog();
   }, []);
 
-  const handleCategoryChange = (event) => {
-    const categoryId = event.target.value;
+  
+const handleSearchChange = (event) => {
+  const value = event.target.value;
 
-    if (!categoryId) {
-      setSearchParams({});
-      return;
-    }
+  setSearchParams(
+    (currentParams) => {
+      const nextParams = new URLSearchParams(currentParams);
 
-    const category = categoryList.find((item) => item._id === categoryId);
+      if (value.trim()) {
+        nextParams.set("buscar", value);
+      } else {
+        nextParams.delete("buscar");
+      }
+
+      return nextParams;
+    },
+    { replace: true },
+  );
+};
+
+
+  
+const handleCategoryChange = (event) => {
+  const categoryId = event.target.value;
+  const category = categoryList.find((item) => item._id === categoryId);
+
+  setSearchParams((currentParams) => {
+    const nextParams = new URLSearchParams(currentParams);
 
     if (category) {
-      setSearchParams({ categoria: category.name });
+      nextParams.set("categoria", category.name);
+    } else {
+      nextParams.delete("categoria");
     }
-  };
+
+    return nextParams;
+  });
+};
 
   const filteredProducts = productList.filter((product) => {
     const matchesSearch = product.name
@@ -101,7 +125,7 @@ const Products = () => {
             aria-label="Buscar productos"
             placeholder="Buscar producto..."
             value={searchTerm}
-            onChange={(event) => setSearchTerm(event.target.value)}
+            onChange={handleSearchChange}
           />
           <select
             className="products__select"
@@ -118,16 +142,13 @@ const Products = () => {
             ))}
           </select>
         </div>
-      
 
-        {filteredProducts.length > 0 && (
-          <p className="products__results">
-            {filteredProducts.length}{" "}
-            {filteredProducts.length === 1
-              ? "producto encontrado"
-              : "productos encontrados"}
-          </p>
-        )}
+        <p className="products__results" role="status">
+          {filteredProducts.length}{" "}
+          {filteredProducts.length === 1
+            ? "producto encontrado"
+            : "productos encontrados"}
+        </p>
       </div>
 
       {productList.length === 0 ? (

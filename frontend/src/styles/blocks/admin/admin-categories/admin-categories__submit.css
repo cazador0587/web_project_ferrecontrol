@@ -2,7 +2,7 @@
   min-height: 44px;
   border: 0;
   background-color: var(--color-primary);
-  color: var(--color-heading);
+  color: #111827;
 }
 
 .admin-categories__submit-button:hover:not(:disabled) {

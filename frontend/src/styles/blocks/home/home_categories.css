@@ -13,7 +13,7 @@
 
 .home-categories__eyebrow {
   margin-bottom: var(--space-3);
-  color: var(--color-primary);
+  color: var(--color-header-accent);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
   line-height: 1.5;
@@ -32,7 +32,7 @@
 .home-categories__catalog-link {
   flex-shrink: 0;
   padding-bottom: var(--space-1);
-  color: var(--color-primary);
+  color: var(--color-header-accent);
   font-size: var(--font-size-md);
   font-weight: var(--font-weight-semibold);
   text-decoration: none;
@@ -42,33 +42,35 @@
 }
 
 .home-categories__catalog-link:hover {
-  color: var(--color-primary-dark);
+  color: var(--color-header-accent);
   transform: translateX(3px);
 }
 
 .home-categories__catalog-link:focus-visible {
-  outline: 3px solid var(--color-primary);
+  outline: 3px solid var(--color-header-accent);
   outline-offset: 3px;
   border-radius: var(--radius-sm);
 }
 
 .home-categories__grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(8, minmax(0, 1fr));
   gap: var(--space-4);
 }
 
 .home-categories__item {
-  display: grid;
-  grid-template-columns: 64px minmax(0, 1fr) auto;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: var(--space-4);
-  min-height: 92px;
-  padding: var(--space-3) var(--space-4);
+  justify-content: flex-start;
+  gap: var(--space-2);
+  min-height: 0;
+  padding: var(--space-4) var(--space-2);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   background-color: var(--color-surface);
   color: var(--color-heading);
+  text-align: center;
   text-decoration: none;
   transition:
     border-color var(--transition-fast),
@@ -91,8 +93,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 64px;
-  height: 64px;
+  width: 72px;
+  height: 72px;
   overflow: hidden;
   border-radius: var(--radius-sm);
   background-color: var(--color-background);
@@ -114,17 +116,27 @@
 .home-categories__name {
   min-width: 0;
   color: var(--color-heading);
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
   line-height: 1.35;
+  text-align: center;
 }
 
 .home-categories__arrow {
   color: var(--color-primary);
-  font-size: var(--font-size-xl);
+  font-size: var(--font-size-md);
   transition: transform var(--transition-fast);
 }
 
 .home-categories__item:hover .home-categories__arrow {
   transform: translateX(3px);
+}
+
+/* ---------- Categorías: 8 en fila (fusión v5, 2026-11-15) ----------
+   Antes en home-redesign.css. A ≤1024 px son 4 columnas; a ≤600 px
+   son 2 (home_queries-600.css). */
+@media screen and (max-width: 1024px) {
+  .home-categories__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }

@@ -12,7 +12,7 @@
 
 .home-featured__eyebrow {
   margin-bottom: var(--space-3);
-  color: var(--color-primary);
+  color: var(--color-header-accent);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
   line-height: 1.5;
@@ -39,7 +39,7 @@
 .home-featured__catalog-link {
   flex-shrink: 0;
   padding-bottom: var(--space-1);
-  color: var(--color-primary);
+  color: var(--color-header-accent);
   font-size: var(--font-size-md);
   font-weight: var(--font-weight-semibold);
   text-decoration: none;
@@ -49,7 +49,7 @@
 }
 
 .home-featured__catalog-link:hover {
-  color: var(--color-primary-dark);
+  color: var(--color-header-accent);
   transform: translateX(3px);
 }
 

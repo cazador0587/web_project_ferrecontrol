@@ -1,0 +1,29 @@
+/* Botón de inicio de sesión del Header */
+.public-layout__login-button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-header-text);
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.public-layout__login-button:hover {
+  background: transparent;
+  color: var(--color-header-accent);
+}
+
+.public-layout__login-button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}

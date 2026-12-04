@@ -1,0 +1,40 @@
+
+/* ========================================
+    FERRECONTROL 2.0 - DARK THEME
+   ======================================== */
+
+:root[data-theme="dark"] {
+  /* Colores principales */
+  --color-primary: #fbbf24;
+  --color-primary-dark: #f59e0b;
+  --color-primary-focus: rgba(251, 191, 36, 0.25);
+  --color-secondary: #cbd5e1;
+
+  /* Header */
+--color-header-background: #1d2944;
+--color-header-text: #f8fafc;
+--color-header-border: #334155;
+--color-header-hover: #1e293b;
+--color-header-accent: #fbbf24;
+
+  /* Fondos y superficies */
+  --color-background: #0f172a;
+  --color-surface: #1e293b;
+
+  /* Textos */
+  --color-text: #e2e8f0;
+  --color-heading: #f8fafc;
+  --color-muted: #94a3b8;
+
+  /* Bordes */
+  --color-border: #334155;
+
+  /* Estados */
+  --color-danger: #f87171;
+  --color-success: #4ade80;
+  --color-warning: #fbbf24;
+
+  /* Sombras */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
